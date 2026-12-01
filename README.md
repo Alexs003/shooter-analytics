@@ -42,5 +42,3 @@ docker compose run --rm --build loader
 ```
 
 [Открыть Grafana](http://localhost:13003/d/shooter-overview). Для просмотра вход в аккаунт не нужен. Повторный запуск загрузчика обновляет данные по текущую дату.
-
-[Подробный разбор архитектуры и формул](README-explained.md)
