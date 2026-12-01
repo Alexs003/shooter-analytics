@@ -1,0 +1,508 @@
+{
+  "uid": "shooter-overview",
+  "title": "01 · Обзор",
+  "description": "Последний наблюдаемый день выбранного периода и динамика за 30 дней.",
+  "tags": [
+    "shooter"
+  ],
+  "timezone": "Europe/Moscow",
+  "schemaVersion": 41,
+  "version": 1,
+  "editable": false,
+  "refresh": "",
+  "time": {
+    "from": "2025-01-01T00:00:00.000+03:00",
+    "to": "now"
+  },
+  "links": [
+    {
+      "title": "Метрики шутера",
+      "type": "dashboards",
+      "tags": [
+        "shooter"
+      ],
+      "asDropdown": true,
+      "includeVars": false,
+      "keepTime": true,
+      "targetBlank": false
+    }
+  ],
+  "panels": [
+    {
+      "title": "DAU",
+      "type": "stat",
+      "description": "Последний доступный день выбранного периода и абсолютное изменение к тому же дню недели. Для D1 дата относится к дню возврата.",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "short",
+          "custom": {},
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "horizontal"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "WITH cutoff AS (SELECT max(dt) AS dt FROM reporting.audience WHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date), metric AS (SELECT dt, dau AS value FROM reporting.audience)\nSELECT current_day.value AS \"День среза\", (current_day.value - week_ago.value) AS \"Δ к неделе назад\"\nFROM cutoff\nLEFT JOIN metric current_day ON current_day.dt = cutoff.dt\nLEFT JOIN metric week_ago ON week_ago.dt = cutoff.dt - 7",
+          "format": "table"
+        }
+      ],
+      "id": 1
+    },
+    {
+      "title": "Новые игроки",
+      "type": "stat",
+      "description": "Последний доступный день выбранного периода и абсолютное изменение к тому же дню недели. Для D1 дата относится к дню возврата.",
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "short",
+          "custom": {},
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "horizontal"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "WITH cutoff AS (SELECT max(dt) AS dt FROM reporting.audience WHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date), metric AS (SELECT dt, new_users AS value FROM reporting.audience)\nSELECT current_day.value AS \"День среза\", (current_day.value - week_ago.value) AS \"Δ к неделе назад\"\nFROM cutoff\nLEFT JOIN metric current_day ON current_day.dt = cutoff.dt\nLEFT JOIN metric week_ago ON week_ago.dt = cutoff.dt - 7",
+          "format": "table"
+        }
+      ],
+      "id": 2
+    },
+    {
+      "title": "Stickiness",
+      "type": "stat",
+      "description": "Последний доступный день выбранного периода и абсолютное изменение к тому же дню недели. Для D1 дата относится к дню возврата.",
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "percentunit",
+          "custom": {},
+          "decimals": 1
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Δ к неделе назад"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "suffix: п. п."
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "horizontal"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "WITH cutoff AS (SELECT max(dt) AS dt FROM reporting.audience WHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date), metric AS (SELECT dt, stickiness AS value FROM reporting.audience)\nSELECT current_day.value AS \"День среза\", 100 * (current_day.value - week_ago.value) AS \"Δ к неделе назад\"\nFROM cutoff\nLEFT JOIN metric current_day ON current_day.dt = cutoff.dt\nLEFT JOIN metric week_ago ON week_ago.dt = cutoff.dt - 7",
+          "format": "table"
+        }
+      ],
+      "id": 3
+    },
+    {
+      "title": "Classic Retention D1",
+      "type": "stat",
+      "description": "Последний доступный день выбранного периода и абсолютное изменение к тому же дню недели. Для D1 дата относится к дню возврата.",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 8,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "percentunit",
+          "custom": {},
+          "decimals": 1
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Δ к неделе назад"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "suffix: п. п."
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "horizontal"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "WITH cutoff AS (SELECT max(dt) AS dt FROM reporting.audience WHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date), metric AS (SELECT cohort_date + 1 AS dt, classic_retention AS value FROM reporting.retention WHERE age_day = 1)\nSELECT current_day.value AS \"День среза\", 100 * (current_day.value - week_ago.value) AS \"Δ к неделе назад\"\nFROM cutoff\nLEFT JOIN metric current_day ON current_day.dt = cutoff.dt\nLEFT JOIN metric week_ago ON week_ago.dt = cutoff.dt - 7",
+          "format": "table"
+        }
+      ],
+      "id": 4
+    },
+    {
+      "title": "Выручка",
+      "type": "stat",
+      "description": "Последний доступный день выбранного периода и абсолютное изменение к тому же дню недели. Для D1 дата относится к дню возврата.",
+      "gridPos": {
+        "x": 8,
+        "y": 4,
+        "w": 8,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "currencyUSD",
+          "custom": {},
+          "decimals": 2
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "horizontal"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "WITH cutoff AS (SELECT max(dt) AS dt FROM reporting.audience WHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date), metric AS (SELECT dt, revenue_usd AS value FROM reporting.daily)\nSELECT current_day.value AS \"День среза\", (current_day.value - week_ago.value) AS \"Δ к неделе назад\"\nFROM cutoff\nLEFT JOIN metric current_day ON current_day.dt = cutoff.dt\nLEFT JOIN metric week_ago ON week_ago.dt = cutoff.dt - 7",
+          "format": "table"
+        }
+      ],
+      "id": 5
+    },
+    {
+      "title": "ARPDAU",
+      "type": "stat",
+      "description": "Последний доступный день выбранного периода и абсолютное изменение к тому же дню недели. Для D1 дата относится к дню возврата.",
+      "gridPos": {
+        "x": 16,
+        "y": 4,
+        "w": 8,
+        "h": 4
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "currencyUSD",
+          "custom": {},
+          "decimals": 2
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "horizontal"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "WITH cutoff AS (SELECT max(dt) AS dt FROM reporting.audience WHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date), metric AS (SELECT dt, arpdau AS value FROM reporting.daily)\nSELECT current_day.value AS \"День среза\", (current_day.value - week_ago.value) AS \"Δ к неделе назад\"\nFROM cutoff\nLEFT JOIN metric current_day ON current_day.dt = cutoff.dt\nLEFT JOIN metric week_ago ON week_ago.dt = cutoff.dt - 7",
+          "format": "table"
+        }
+      ],
+      "id": 6
+    },
+    {
+      "title": "DAU за 30 дней",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 9,
+            "spanNulls": false,
+            "showPoints": "never",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "WITH cutoff AS (SELECT max(dt) AS dt FROM reporting.audience WHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date)\nSELECT (d.dt::timestamp AT TIME ZONE 'Europe/Moscow') AS time, d.dau AS \"DAU\"\nFROM reporting.daily d CROSS JOIN cutoff\nWHERE d.dt BETWEEN cutoff.dt - 29 AND cutoff.dt\nORDER BY 1",
+          "format": "time_series"
+        }
+      ],
+      "id": 7
+    },
+    {
+      "title": "Выручка за 30 дней",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "currencyUSD",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 9,
+            "spanNulls": false,
+            "showPoints": "never",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "WITH cutoff AS (SELECT max(dt) AS dt FROM reporting.audience WHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date)\nSELECT (d.dt::timestamp AT TIME ZONE 'Europe/Moscow') AS time, d.revenue_usd AS \"Выручка\"\nFROM reporting.daily d CROSS JOIN cutoff\nWHERE d.dt BETWEEN cutoff.dt - 29 AND cutoff.dt\nORDER BY 1",
+          "format": "time_series"
+        }
+      ],
+      "id": 8
+    }
+  ]
+}

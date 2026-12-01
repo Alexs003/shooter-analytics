@@ -1,0 +1,7 @@
+"check_name","passed"
+"excluded_accounts_absent","true"
+"fixture_has_returns_and_open_sessions","true"
+"match_players_have_match","true"
+"net_revenue_reconciles","true"
+"sessions_reconcile","true"
+"user_day_is_unique","true"

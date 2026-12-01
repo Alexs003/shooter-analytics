@@ -1,0 +1,212 @@
+{
+  "uid": "shooter-audience",
+  "title": "02 · Аудитория",
+  "description": "Дневная, недельная и месячная активная аудитория.",
+  "tags": [
+    "shooter"
+  ],
+  "timezone": "Europe/Moscow",
+  "schemaVersion": 41,
+  "version": 1,
+  "editable": false,
+  "refresh": "",
+  "time": {
+    "from": "2025-01-01T00:00:00.000+03:00",
+    "to": "now"
+  },
+  "links": [
+    {
+      "title": "Метрики шутера",
+      "type": "dashboards",
+      "tags": [
+        "shooter"
+      ],
+      "asDropdown": true,
+      "includeVars": false,
+      "keepTime": true,
+      "targetBlank": false
+    }
+  ],
+  "panels": [
+    {
+      "title": "DAU, WAU и MAU",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 9,
+            "spanNulls": false,
+            "showPoints": "never",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT (dt::timestamp AT TIME ZONE 'Europe/Moscow') AS time, dau AS \"DAU\", wau AS \"WAU\", mau AS \"MAU\"\nFROM reporting.audience\nWHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date \nORDER BY 1",
+          "format": "time_series"
+        }
+      ],
+      "id": 1
+    },
+    {
+      "title": "Stickiness",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "percentunit",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 9,
+            "spanNulls": false,
+            "showPoints": "never",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT (dt::timestamp AT TIME ZONE 'Europe/Moscow') AS time, stickiness AS \"DAU / MAU\", stickiness_avg7 AS \"Среднее за 7 дней\"\nFROM reporting.audience\nWHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date \nORDER BY 1",
+          "format": "time_series"
+        }
+      ],
+      "id": 2
+    },
+    {
+      "title": "Новые и вернувшиеся игроки",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "short",
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 2,
+            "fillOpacity": 55,
+            "spanNulls": false,
+            "showPoints": "never",
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT (dt::timestamp AT TIME ZONE 'Europe/Moscow') AS time, new_active AS \"Новые активные\", returning_active AS \"Вернувшиеся\"\nFROM reporting.audience\nWHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date \nORDER BY 1",
+          "format": "time_series"
+        }
+      ],
+      "id": 3
+    }
+  ]
+}

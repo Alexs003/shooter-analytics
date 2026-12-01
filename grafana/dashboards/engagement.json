@@ -1,0 +1,323 @@
+{
+  "uid": "shooter-engagement",
+  "title": "04 · Вовлечённость",
+  "description": "Сессии, время игры и матчи в расчёте на активного игрока.",
+  "tags": [
+    "shooter"
+  ],
+  "timezone": "Europe/Moscow",
+  "schemaVersion": 41,
+  "version": 1,
+  "editable": false,
+  "refresh": "",
+  "time": {
+    "from": "2025-01-01T00:00:00.000+03:00",
+    "to": "now"
+  },
+  "links": [
+    {
+      "title": "Метрики шутера",
+      "type": "dashboards",
+      "tags": [
+        "shooter"
+      ],
+      "asDropdown": true,
+      "includeVars": false,
+      "keepTime": true,
+      "targetBlank": false
+    }
+  ],
+  "panels": [
+    {
+      "title": "Сессии на DAU",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 9,
+            "spanNulls": false,
+            "showPoints": "never",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT (dt::timestamp AT TIME ZONE 'Europe/Moscow') AS time, sessions_per_dau AS \"Сессии\"\nFROM reporting.daily\nWHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date \nORDER BY 1",
+          "format": "time_series"
+        }
+      ],
+      "id": 1
+    },
+    {
+      "title": "Средняя длительность сессии",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "m",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 9,
+            "spanNulls": false,
+            "showPoints": "never",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT (dt::timestamp AT TIME ZONE 'Europe/Moscow') AS time, avg_session_length_sec / 60 AS \"Минуты\"\nFROM reporting.daily\nWHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date \nORDER BY 1",
+          "format": "time_series"
+        }
+      ],
+      "id": 2
+    },
+    {
+      "title": "Время игры на DAU",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "m",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 9,
+            "spanNulls": false,
+            "showPoints": "never",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT (dt::timestamp AT TIME ZONE 'Europe/Moscow') AS time, playtime_per_dau_sec / 60 AS \"Минуты\"\nFROM reporting.daily\nWHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date \nORDER BY 1",
+          "format": "time_series"
+        }
+      ],
+      "id": 3
+    },
+    {
+      "title": "Матчи на DAU",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 9,
+            "spanNulls": false,
+            "showPoints": "never",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT (dt::timestamp AT TIME ZONE 'Europe/Moscow') AS time, matches_per_dau AS \"Матчи\"\nFROM reporting.daily\nWHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date \nORDER BY 1",
+          "format": "time_series"
+        }
+      ],
+      "id": 4
+    },
+    {
+      "title": "Время в игре за день",
+      "type": "barchart",
+      "description": "Распределение суммарного времени игроков за последний наблюдаемый день выбранного периода.",
+      "gridPos": {
+        "x": 0,
+        "y": 18,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "short",
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "options": {
+        "xField": "Минуты",
+        "orientation": "vertical",
+        "showValue": "auto",
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "WITH cutoff AS (SELECT max(dt) AS dt FROM reporting.audience WHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date)\nSELECT CASE WHEN to_minutes IS NULL THEN from_minutes || '+'\n       ELSE from_minutes || '–' || to_minutes END AS \"Минуты\", players AS \"Игроки\"\nFROM reporting.playtime_histogram h JOIN cutoff c ON h.dt = c.dt\nORDER BY from_minutes",
+          "format": "table"
+        }
+      ],
+      "id": 5
+    }
+  ]
+}

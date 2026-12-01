@@ -1,0 +1,18 @@
+apiVersion: 1
+datasources:
+  - name: Shooter reporting
+    uid: shooter-postgres
+    type: postgres
+    access: proxy
+    url: postgres:5432
+    user: grafana_reader
+    isDefault: true
+    editable: false
+    secureJsonData:
+      password: lab_reader
+    jsonData:
+      database: metrics
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: false
+      timeInterval: 1d
