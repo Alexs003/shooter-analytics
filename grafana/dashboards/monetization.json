@@ -1,428 +1,504 @@
 {
-    "uid": "shooter-monetization",
-    "title": "05 · Монетизация",
-    "description": "Дневная и когортная монетизация.",
-    "tags": [
+  "uid": "shooter-monetization",
+  "title": "05 · Монетизация",
+  "description": "Дневная и когортная монетизация.",
+  "tags": [
+    "shooter"
+  ],
+  "timezone": "Europe/Moscow",
+  "schemaVersion": 41,
+  "version": 3,
+  "editable": false,
+  "refresh": "",
+  "time": {
+    "from": "2025-01-01T00:00:00+03:00",
+    "to": "now"
+  },
+  "links": [
+    {
+      "title": "Метрики шутера",
+      "type": "dashboards",
+      "tags": [
         "shooter"
-    ],
-    "timezone": "Europe/Moscow",
-    "schemaVersion": 41,
-    "version": 1,
-    "editable": false,
-    "refresh": "",
-    "time": {
-        "from": "2025-01-01T00:00:00.000+03:00",
-        "to": "now"
-    },
-    "links": [{
-        "title": "Метрики шутера",
-        "type": "dashboards",
-        "tags": [
-            "shooter"
-        ],
-        "asDropdown": true,
-        "includeVars": false,
-        "keepTime": true,
-        "targetBlank": false
-    }],
-    "panels": [{
-            "title": "Дневная выручка",
-            "type": "timeseries",
-            "gridPos": {
-                "x": 0,
-                "y": 0,
-                "w": 12,
-                "h": 9
-            },
-            "datasource": {
-                "type": "grafana-postgresql-datasource",
-                "uid": "shooter-postgres"
-            },
-            "fieldConfig": {
-                "defaults": {
-                    "color": {
-                        "mode": "palette-classic"
-                    },
-                    "noValue": "—",
-                    "unit": "currencyUSD",
-                    "custom": {
-                        "drawStyle": "line",
-                        "lineWidth": 2,
-                        "fillOpacity": 9,
-                        "spanNulls": false,
-                        "showPoints": "never",
-                        "stacking": {
-                            "mode": "none",
-                            "group": "A"
-                        }
-                    }
-                },
-                "overrides": []
-            },
-            "options": {
-                "legend": {
-                    "displayMode": "list",
-                    "placement": "bottom",
-                    "showLegend": true
-                },
-                "tooltip": {
-                    "mode": "multi",
-                    "sort": "desc"
-                }
-            },
-            "targets": [{
-                "refId": "A",
-                "datasource": {
-                    "type": "grafana-postgresql-datasource",
-                    "uid": "shooter-postgres"
-                },
-                "editorMode": "code",
-                "rawQuery": true,
-                "rawSql": "SELECT (dt::timestamp AT TIME ZONE 'Europe/Moscow') AS time, revenue_usd AS \"Выручка\"\nFROM reporting.daily\nWHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date \nORDER BY 1",
-                "format": "time_series"
-            }],
-            "id": 1
+      ],
+      "asDropdown": true,
+      "includeVars": false,
+      "keepTime": true,
+      "targetBlank": false
+    }
+  ],
+  "panels": [
+    {
+      "title": "Дневная выручка",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "currencyUSD",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 9,
+            "spanNulls": false,
+            "showPoints": "never",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
         },
-        {
-            "title": "ARPDAU",
-            "type": "timeseries",
-            "gridPos": {
-                "x": 12,
-                "y": 0,
-                "w": 12,
-                "h": 9
-            },
-            "datasource": {
-                "type": "grafana-postgresql-datasource",
-                "uid": "shooter-postgres"
-            },
-            "fieldConfig": {
-                "defaults": {
-                    "color": {
-                        "mode": "palette-classic"
-                    },
-                    "noValue": "—",
-                    "unit": "currencyUSD",
-                    "custom": {
-                        "drawStyle": "line",
-                        "lineWidth": 2,
-                        "fillOpacity": 9,
-                        "spanNulls": false,
-                        "showPoints": "never",
-                        "stacking": {
-                            "mode": "none",
-                            "group": "A"
-                        }
-                    }
-                },
-                "overrides": []
-            },
-            "options": {
-                "legend": {
-                    "displayMode": "list",
-                    "placement": "bottom",
-                    "showLegend": true
-                },
-                "tooltip": {
-                    "mode": "multi",
-                    "sort": "desc"
-                }
-            },
-            "targets": [{
-                "refId": "A",
-                "datasource": {
-                    "type": "grafana-postgresql-datasource",
-                    "uid": "shooter-postgres"
-                },
-                "editorMode": "code",
-                "rawQuery": true,
-                "rawSql": "SELECT (dt::timestamp AT TIME ZONE 'Europe/Moscow') AS time, arpdau AS \"ARPDAU\"\nFROM reporting.daily\nWHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date \nORDER BY 1",
-                "format": "time_series"
-            }],
-            "id": 2
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
         },
-        {
-            "title": "Доля платящих",
-            "type": "timeseries",
-            "gridPos": {
-                "x": 0,
-                "y": 9,
-                "w": 12,
-                "h": 9
-            },
-            "datasource": {
-                "type": "grafana-postgresql-datasource",
-                "uid": "shooter-postgres"
-            },
-            "fieldConfig": {
-                "defaults": {
-                    "color": {
-                        "mode": "palette-classic"
-                    },
-                    "noValue": "—",
-                    "unit": "percentunit",
-                    "custom": {
-                        "drawStyle": "line",
-                        "lineWidth": 2,
-                        "fillOpacity": 9,
-                        "spanNulls": false,
-                        "showPoints": "never",
-                        "stacking": {
-                            "mode": "none",
-                            "group": "A"
-                        }
-                    }
-                },
-                "overrides": []
-            },
-            "options": {
-                "legend": {
-                    "displayMode": "list",
-                    "placement": "bottom",
-                    "showLegend": true
-                },
-                "tooltip": {
-                    "mode": "multi",
-                    "sort": "desc"
-                }
-            },
-            "targets": [{
-                "refId": "A",
-                "datasource": {
-                    "type": "grafana-postgresql-datasource",
-                    "uid": "shooter-postgres"
-                },
-                "editorMode": "code",
-                "rawQuery": true,
-                "rawSql": "SELECT (dt::timestamp AT TIME ZONE 'Europe/Moscow') AS time, paying_share AS \"Paying share\"\nFROM reporting.daily\nWHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date \nORDER BY 1",
-                "format": "time_series"
-            }],
-            "id": 3
-        },
-        {
-            "title": "ARPPU",
-            "type": "timeseries",
-            "gridPos": {
-                "x": 12,
-                "y": 9,
-                "w": 12,
-                "h": 9
-            },
-            "datasource": {
-                "type": "grafana-postgresql-datasource",
-                "uid": "shooter-postgres"
-            },
-            "fieldConfig": {
-                "defaults": {
-                    "color": {
-                        "mode": "palette-classic"
-                    },
-                    "noValue": "—",
-                    "unit": "currencyUSD",
-                    "custom": {
-                        "drawStyle": "line",
-                        "lineWidth": 2,
-                        "fillOpacity": 9,
-                        "spanNulls": false,
-                        "showPoints": "never",
-                        "stacking": {
-                            "mode": "none",
-                            "group": "A"
-                        }
-                    }
-                },
-                "overrides": []
-            },
-            "options": {
-                "legend": {
-                    "displayMode": "list",
-                    "placement": "bottom",
-                    "showLegend": true
-                },
-                "tooltip": {
-                    "mode": "multi",
-                    "sort": "desc"
-                }
-            },
-            "targets": [{
-                "refId": "A",
-                "datasource": {
-                    "type": "grafana-postgresql-datasource",
-                    "uid": "shooter-postgres"
-                },
-                "editorMode": "code",
-                "rawQuery": true,
-                "rawSql": "SELECT (dt::timestamp AT TIME ZONE 'Europe/Moscow') AS time, arppu AS \"ARPPU\"\nFROM reporting.daily\nWHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date \nORDER BY 1",
-                "format": "time_series"
-            }],
-            "id": 4
-        },
-        {
-            "title": "Накопительный LTV",
-            "type": "xychart",
-            "gridPos": {
-                "x": 0,
-                "y": 18,
-                "w": 24,
-                "h": 10
-            },
-            "datasource": {
-                "type": "grafana-postgresql-datasource",
-                "uid": "shooter-postgres"
-            },
-            "fieldConfig": {
-                "defaults": {
-                    "color": {
-                        "mode": "palette-classic"
-                    },
-                    "noValue": "—",
-                    "unit": "currencyUSD",
-                    "custom": {
-                        "show": "lines",
-                        "lineWidth": 2
-                    }
-                },
-                "overrides": [{
-                    "matcher": {
-                        "id": "byName",
-                        "options": "Дней в окне"
-                    },
-                    "properties": [{
-                            "id": "unit",
-                            "value": "short"
-                        },
-                        {
-                            "id": "decimals",
-                            "value": 0
-                        }
-                    ]
-                }]
-            },
-            "options": {
-                "seriesMapping": "auto",
-                "legend": {
-                    "displayMode": "list",
-                    "placement": "bottom",
-                    "showLegend": true
-                },
-                "tooltip": {
-                    "mode": "multi"
-                }
-            },
-            "targets": [{
-                "refId": "A",
-                "datasource": {
-                    "type": "grafana-postgresql-datasource",
-                    "uid": "shooter-postgres"
-                },
-                "editorMode": "code",
-                "rawQuery": true,
-                "rawSql": "SELECT window_days AS \"Дней в окне\", max(ltv) FILTER (WHERE cohort_date = DATE '2025-01-01') AS \"2025-01-01\", max(ltv) FILTER (WHERE cohort_date = DATE '2025-01-08') AS \"2025-01-08\", max(ltv) FILTER (WHERE cohort_date = DATE '2025-01-15') AS \"2025-01-15\", max(ltv) FILTER (WHERE cohort_date = DATE '2025-01-22') AS \"2025-01-22\"\nFROM reporting.cohort_monetization\nWHERE cohort_date IN (DATE '2025-01-01', DATE '2025-01-08', DATE '2025-01-15', DATE '2025-01-22') AND cohort_date BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date\nGROUP BY window_days ORDER BY window_days",
-                "format": "table"
-            }],
-            "id": 5
-        },
-        {
-            "title": "Монетизация по когортам",
-            "type": "table",
-            "description": "Незрелое окно оставляет метрику пустой.",
-            "gridPos": {
-                "x": 0,
-                "y": 28,
-                "w": 24,
-                "h": 12
-            },
-            "datasource": {
-                "type": "grafana-postgresql-datasource",
-                "uid": "shooter-postgres"
-            },
-            "fieldConfig": {
-                "defaults": {
-                    "color": {
-                        "mode": "palette-classic"
-                    },
-                    "noValue": "—",
-                    "unit": "none",
-                    "custom": {}
-                },
-                "overrides": [{
-                        "matcher": {
-                            "id": "byName",
-                            "options": "LTV7"
-                        },
-                        "properties": [{
-                                "id": "unit",
-                                "value": "currencyUSD"
-                            },
-                            {
-                                "id": "decimals",
-                                "value": 2
-                            }
-                        ]
-                    },
-                    {
-                        "matcher": {
-                            "id": "byName",
-                            "options": "LTV30"
-                        },
-                        "properties": [{
-                                "id": "unit",
-                                "value": "currencyUSD"
-                            },
-                            {
-                                "id": "decimals",
-                                "value": 2
-                            }
-                        ]
-                    },
-                    {
-                        "matcher": {
-                            "id": "byName",
-                            "options": "ARPPU(30)"
-                        },
-                        "properties": [{
-                                "id": "unit",
-                                "value": "currencyUSD"
-                            },
-                            {
-                                "id": "decimals",
-                                "value": 2
-                            }
-                        ]
-                    },
-                    {
-                        "matcher": {
-                            "id": "byName",
-                            "options": "Conversion(30)"
-                        },
-                        "properties": [{
-                                "id": "unit",
-                                "value": "percentunit"
-                            },
-                            {
-                                "id": "decimals",
-                                "value": 1
-                            }
-                        ]
-                    }
-                ]
-            },
-            "options": {
-                "showHeader": true,
-                "cellHeight": "sm"
-            },
-            "targets": [{
-                "refId": "A",
-                "datasource": {
-                    "type": "grafana-postgresql-datasource",
-                    "uid": "shooter-postgres"
-                },
-                "editorMode": "code",
-                "rawQuery": true,
-                "rawSql": "SELECT cohort_date::text AS \"Когорта\", max(cohort_size) AS \"Размер\",\n       max(ltv) FILTER (WHERE window_days = 7) AS \"LTV7\",\n       max(ltv) FILTER (WHERE window_days = 30) AS \"LTV30\",\n       max(conversion) FILTER (WHERE window_days = 30) AS \"Conversion(30)\",\n       max(arppu) FILTER (WHERE window_days = 30) AS \"ARPPU(30)\"\nFROM reporting.cohort_monetization WHERE cohort_date BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date\nGROUP BY cohort_date ORDER BY cohort_date DESC",
-                "format": "table"
-            }],
-            "id": 6
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
         }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT (dt::timestamp AT TIME ZONE 'Europe/Moscow') AS time, revenue_usd AS \"Выручка\"\nFROM reporting.daily\nWHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date \nORDER BY 1",
+          "format": "time_series"
+        }
+      ],
+      "id": 1
+    },
+    {
+      "title": "ARPDAU",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "currencyUSD",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 9,
+            "spanNulls": false,
+            "showPoints": "never",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT (dt::timestamp AT TIME ZONE 'Europe/Moscow') AS time, arpdau AS \"ARPDAU\"\nFROM reporting.daily\nWHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date \nORDER BY 1",
+          "format": "time_series"
+        }
+      ],
+      "id": 2
+    },
+    {
+      "title": "Доля платящих",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "percentunit",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 9,
+            "spanNulls": false,
+            "showPoints": "never",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT (dt::timestamp AT TIME ZONE 'Europe/Moscow') AS time, paying_share AS \"Paying share\"\nFROM reporting.daily\nWHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date \nORDER BY 1",
+          "format": "time_series"
+        }
+      ],
+      "id": 3
+    },
+    {
+      "title": "ARPPU",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "currencyUSD",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 9,
+            "spanNulls": false,
+            "showPoints": "never",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT (dt::timestamp AT TIME ZONE 'Europe/Moscow') AS time, arppu AS \"ARPPU\"\nFROM reporting.daily\nWHERE dt BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date \nORDER BY 1",
+          "format": "time_series"
+        }
+      ],
+      "id": 4
+    },
+    {
+      "title": "Накопительный LTV",
+      "type": "xychart",
+      "gridPos": {
+        "x": 0,
+        "y": 18,
+        "w": 24,
+        "h": 10
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "currencyUSD",
+          "custom": {
+            "show": "both",
+            "lineWidth": 2,
+            "pointSize": {
+              "min": 1,
+              "max": 10,
+              "fixed": 4
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Дней в окне\\cohort"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "value": "Дней в окне",
+                "id": "displayName"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "seriesMapping": "auto",
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT window_days AS \"Дней в окне\", cohort_date::text AS cohort, ltv AS \"LTV\"\nFROM reporting.cohort_monetization\nWHERE cohort_date = ANY (ARRAY[${cohort:sqlstring}]::date[])\nORDER BY window_days, cohort_date",
+          "format": "table"
+        }
+      ],
+      "id": 5,
+      "transformations": [
+        {
+          "options": {
+            "columnField": "cohort",
+            "rowField": "Дней в окне",
+            "valueField": "LTV",
+            "emptyValue": "null"
+          },
+          "id": "groupingToMatrix"
+        }
+      ],
+      "description": "Выбери даты регистрации в поле «Когорты на кривой». Для новых когорт доступны только завершённые окна."
+    },
+    {
+      "title": "Монетизация по когортам",
+      "type": "table",
+      "description": "Незрелое окно оставляет метрику пустой.",
+      "gridPos": {
+        "x": 0,
+        "y": 28,
+        "w": 24,
+        "h": 12
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "shooter-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "—",
+          "unit": "none",
+          "custom": {}
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "LTV7"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "currencyUSD"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "LTV30"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "currencyUSD"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ARPPU(30)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "currencyUSD"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Conversion(30)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "shooter-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT cohort_date::text AS \"Когорта\", max(cohort_size) AS \"Размер\",\n       max(ltv) FILTER (WHERE window_days = 7) AS \"LTV7\",\n       max(ltv) FILTER (WHERE window_days = 30) AS \"LTV30\",\n       max(conversion) FILTER (WHERE window_days = 30) AS \"Conversion(30)\",\n       max(arppu) FILTER (WHERE window_days = 30) AS \"ARPPU(30)\"\nFROM reporting.cohort_monetization WHERE cohort_date BETWEEN ($__timeFrom()::timestamptz AT TIME ZONE 'Europe/Moscow')::date AND ($__timeTo()::timestamptz AT TIME ZONE 'Europe/Moscow')::date\nGROUP BY cohort_date ORDER BY cohort_date DESC",
+          "format": "table"
+        }
+      ],
+      "id": 6
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "cohort",
+        "label": "Когорты на кривой",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "shooter-postgres"
+        },
+        "query": "SELECT DISTINCT cohort_date::text AS __text, cohort_date::text AS __value FROM reporting.cohort_monetization ORDER BY __text DESC",
+        "refresh": 1,
+        "multi": true,
+        "includeAll": false,
+        "options": [],
+        "current": {
+          "text": [
+            "2025-01-01",
+            "2025-01-08",
+            "2025-01-15",
+            "2025-01-22"
+          ],
+          "value": [
+            "2025-01-01",
+            "2025-01-08",
+            "2025-01-15",
+            "2025-01-22"
+          ]
+        }
+      }
     ]
+  }
 }
